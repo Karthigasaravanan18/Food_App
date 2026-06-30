@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Menu - CraveCart</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, Segoe UI, Arial;
+}
+
+body {
+    background: #0b0f17;
+    color: white;
+}
+
+/* ================= HEADER ================= */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    background: linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* ================= RESTAURANT BANNER ================= */
+.banner {
+    height: 220px;
+    background: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836") center/cover;
+    display: flex;
+    align-items: end;
+    padding: 20px;
+    position: relative;
+}
+
+.banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.banner-content {
+    position: relative;
+}
+
+.banner h1 {
+    font-size: 32px;
+}
+
+.banner p {
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* ================= MENU GRID ================= */
+.menu-container {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* ================= MENU CARD ================= */
+.card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.food-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.desc {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.price {
+    font-weight: bold;
+    color: #a5b4fc;
+}
+
+.rating {
+    background: rgba(99,102,241,0.15);
+    color: #a5b4fc;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+/* ================= BUTTON ================= */
+.add-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(99,102,241,0.3);
+}
+
+/* ================= CART FLOAT ================= */
+.cart {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #6366f1;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">🍔 CraveCart</div>
+
+    <!-- ✅ PUT BACK BUTTON HERE -->
+    <a class="back-btn" href="callRestaurantServlet">← Back</a>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+    <div class="banner-content">
+        <h1>Spicy Dragon Restaurant</h1>
+        <p>Chinese • North Indian • Fast Food</p>
+    </div>
+</div>
+
+<!-- MENU ITEMS -->
+<div class="menu-container">
+
+    <!-- ITEM 1 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1604908177225-6d3a6a7d7b1a">
+        <div class="card-body">
+            <div class="food-name">Chicken Biryani</div>
+            <div class="desc">Aromatic basmati rice with spicy chicken</div>
+
+            <div class="meta">
+                <div class="price">₹199</div>
+                <div class="rating">★ 4.5</div>
+            </div>
+
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086">
+        <div class="card-body">
+            <div class="food-name">Veg Burger</div>
+            <div class="desc">Crispy veg patty with cheese & sauces</div>
+
+            <div class="meta">
+                <div class="price">₹89</div>
+                <div class="rating">★ 4.2</div>
+            </div>
+
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- ITEM 3 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1625944525533-473f2a8a5b6d">
+        <div class="card-body">
+            <div class="food-name">Paneer Butter Masala</div>
+            <div class="desc">Creamy gravy with soft paneer cubes</div>
+
+            <div class="meta">
+                <div class="price">₹149</div>
+                <div class="rating">★ 4.6</div>
+            </div>
+
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- ITEM 4 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950">
+        <div class="card-body">
+            <div class="food-name">Pizza Margherita</div>
+            <div class="desc">Classic cheese pizza with basil</div>
+
+            <div class="meta">
+                <div class="price">₹249</div>
+                <div class="rating">★ 4.7</div>
+            </div>
+
+            <button class="add-btn">Add to Cart</button>
+        </div>
+    </div>
+    <!-- ITEM 5 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+    <div class="card-body">
+        <div class="food-name">Mutton Curry</div>
+        <div class="desc">Spicy slow-cooked mutton gravy</div>
+
+        <div class="meta">
+            <div class="price">₹299</div>
+            <div class="rating">★ 4.6</div>
+        </div>
+
+        <button class="add-btn">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ITEM 6 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086">
+    <div class="card-body">
+        <div class="food-name">French Fries</div>
+        <div class="desc">Crispy golden potato fries</div>
+
+        <div class="meta">
+            <div class="price">₹99</div>
+            <div class="rating">★ 4.3</div>
+        </div>
+
+        <button class="add-btn">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ITEM 7 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+    <div class="card-body">
+        <div class="food-name">Tandoori Chicken</div>
+        <div class="desc">Smoky grilled chicken with spices</div>
+
+        <div class="meta">
+            <div class="price">₹249</div>
+            <div class="rating">★ 4.8</div>
+        </div>
+
+        <button class="add-btn">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ITEM 8 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+    <div class="card-body">
+        <div class="food-name">Butter Naan</div>
+        <div class="desc">Soft naan brushed with butter</div>
+
+        <div class="meta">
+            <div class="price">₹40</div>
+            <div class="rating">★ 4.4</div>
+        </div>
+
+        <button class="add-btn">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ITEM 9 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+    <div class="card-body">
+        <div class="food-name">Chocolate Brownie</div>
+        <div class="desc">Warm gooey chocolate dessert</div>
+
+        <div class="meta">
+            <div class="price">₹120</div>
+            <div class="rating">★ 4.9</div>
+        </div>
+
+        <button class="add-btn">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ITEM 10 -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d">
+    <div class="card-body">
+        <div class="food-name">Cold Coffee</div>
+        <div class="desc">Chilled coffee with cream</div>
+
+        <div class="meta">
+            <div class="price">₹80</div>
+            <div class="rating">★ 4.5</div>
+        </div>
+
+        <button class="add-btn">Add to Cart</button>
+    </div>
+</div>
+
+</div>
+
+<!-- CART -->
+<div class="cart">
+🛒 Cart: 0
+</div>
+
+</body>
+</html>

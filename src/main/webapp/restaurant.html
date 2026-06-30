@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodieHub - React Bits + Food Cursor</title>
+
+<style>
+
+/* ================= RESET ================= */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+}
+
+body {
+	background: #0b0f17;
+	color: #eaeef6;
+	overflow-x: hidden;
+}
+
+/* ================= CURSOR FOOD PARTICLES ================= */
+.food {
+	position: fixed;
+	font-size: 26px;
+	pointer-events: none;
+	opacity: 0.8;
+	will-change: transform;
+	filter: drop-shadow(0 0 8px rgba(255,255,255,0.15));
+}
+
+.small { font-size: 18px; opacity: 0.5; }
+.medium { font-size: 26px; opacity: 0.7; }
+.large { font-size: 38px; opacity: 0.95; }
+
+/* soft ambient glow */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	background:
+		radial-gradient(circle at 20% 20%, rgba(99,102,241,0.25), transparent 40%),
+		radial-gradient(circle at 80% 30%, rgba(236,72,153,0.18), transparent 45%),
+		radial-gradient(circle at 50% 80%, rgba(34,211,238,0.12), transparent 45%);
+	z-index: -1;
+}
+
+/* ================= NAV ================= */
+.navbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 18px 50px;
+	backdrop-filter: blur(14px);
+	background: rgba(255,255,255,0.03);
+	border-bottom: 1px solid rgba(255,255,255,0.06);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.logo {
+	font-weight: 700;
+	font-size: 20px;
+	background: linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.nav-links a {
+	color: rgba(255,255,255,0.7);
+	margin-left: 18px;
+	text-decoration: none;
+	font-size: 14px;
+	transition: 0.3s;
+}
+
+.nav-links a:hover {
+	color: white;
+}
+
+/* ================= HERO ================= */
+.hero {
+	text-align: center;
+	padding: 70px 20px 30px;
+}
+
+.hero h1 {
+	font-size: 42px;
+	font-weight: 650;
+	letter-spacing: -0.5px;
+}
+
+.hero p {
+	margin-top: 10px;
+	color: rgba(255,255,255,0.6);
+}
+
+/* ================= GRID ================= */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 22px;
+	padding: 40px;
+	position: relative;
+	z-index: 2;
+}
+
+/* ================= CARD ================= */
+.card {
+	background: rgba(255,255,255,0.03);
+	border: 1px solid rgba(255,255,255,0.08);
+	border-radius: 18px;
+	overflow: hidden;
+	transition: all 0.35s ease;
+	transform: translateY(0);
+	backdrop-filter: blur(10px);
+}
+
+/* hover lift */
+.card:hover {
+	transform: translateY(-6px);
+	border-color: rgba(255,255,255,0.18);
+}
+
+.card img {
+	width: 100%;
+	height: 180px;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+.card:hover img {
+	transform: scale(1.05);
+}
+
+/* content */
+.content {
+	padding: 14px;
+}
+
+.title {
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.sub {
+	font-size: 13px;
+	color: rgba(255,255,255,0.6);
+	margin-top: 6px;
+}
+
+.badge {
+	display: inline-block;
+	margin-top: 10px;
+	padding: 4px 10px;
+	font-size: 12px;
+	border-radius: 999px;
+	background: rgba(99,102,241,0.15);
+	color: #a5b4fc;
+}
+
+.row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.rating {
+	font-size: 13px;
+	color: #fbbf24;
+}
+
+.btn {
+	padding: 8px 12px;
+	border-radius: 10px;
+	font-size: 13px;
+	text-decoration: none;
+	color: white;
+	background: rgba(255,255,255,0.08);
+	border: 1px solid rgba(255,255,255,0.12);
+	transition: 0.3s;
+}
+
+.btn:hover {
+	background: rgba(99,102,241,0.3);
+	border-color: rgba(99,102,241,0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+	<div class="logo">FoodieHub</div>
+	<div class="nav-links">
+		<a href="#">Home</a>
+		<a href="#">Restaurants</a>
+		<a href="#">Profile</a>
+	</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+	<h1>Discover food, beautifully</h1>
+	<p>React Bits style UI + interactive food particles</p>
+</div>
+
+<!-- FOOD PARTICLES -->
+<div class="food large">🍔</div>
+<div class="food medium">🍕</div>
+<div class="food small">🍟</div>
+<div class="food medium">🍜</div>
+<div class="food large">⭐</div>
+<div class="food small">🍔</div>
+<div class="food medium">🍕</div>
+<div class="food small">⭐</div>
+<div class="food medium">🍩</div>
+<div class="food small">🍗</div>
+
+<!-- GRID -->
+<div class="grid">
+
+	<div class="card">
+		<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+		<div class="content">
+			<div class="title">Burger King</div>
+			<div class="sub">Fast Food • Burgers</div>
+			<span class="badge">25 min</span>
+			<div class="row">
+				<div class="rating">★ 4.5</div>
+				<a class="btn" href="#">View</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="card">
+		<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+		<div class="content">
+			<div class="title">Domino's</div>
+			<div class="sub">Pizza • Italian</div>
+			<span class="badge">30 min</span>
+			<div class="row">
+				<div class="rating">★ 4.3</div>
+				<a class="btn" href="#">View</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="card">
+		<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+		<div class="content">
+			<div class="title">KFC</div>
+			<div class="sub">Chicken • Fast Food</div>
+			<span class="badge">20 min</span>
+			<div class="row">
+				<div class="rating">★ 4.4</div>
+				<a class="btn" href="#">View</a>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+<script>
+
+const foods = document.querySelectorAll(".food");
+
+foods.forEach(el => {
+	el.style.left = Math.random() * window.innerWidth + "px";
+	el.style.top = Math.random() * window.innerHeight + "px";
+});
+
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
+let currentX = mouseX;
+let currentY = mouseY;
+
+document.addEventListener("mousemove", (e) => {
+	mouseX = e.clientX;
+	mouseY = e.clientY;
+});
+
+function animate() {
+
+	currentX += (mouseX - currentX) * 0.06;
+	currentY += (mouseY - currentY) * 0.06;
+
+	foods.forEach((el, i) => {
+
+		const speed = (i % 4 + 1) * 10;
+
+		const x = currentX + Math.sin(i + currentX * 0.01) * speed;
+		const y = currentY + Math.cos(i + currentY * 0.01) * speed;
+
+		el.style.transform = `translate(${x}px, ${y}px)`;
+	});
+
+	requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>

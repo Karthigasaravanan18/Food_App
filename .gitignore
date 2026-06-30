@@ -1,0 +1,8 @@
+*.mp4
+/build/
+bin/
+target/
+.settings/
+.classpath
+.project
+*.class
